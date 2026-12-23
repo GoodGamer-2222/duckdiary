@@ -1,14 +1,15 @@
-DUCK DIARY — Egg & Flock Tracker
+DUCK DIARY v2 — Egg, flock, family tree and sales tracker
 
-1. Unzip this folder.
-2. Upload index.html to your GitHub repository (root, or a folder).
-3. Commit the file.
-4. If needed, enable GitHub Pages in repository Settings > Pages.
-5. Open the published site.
+Upload index.html to your GitHub repository and commit it. Enable GitHub Pages in Settings > Pages if needed.
 
-IMPORTANT DATA NOTE:
-This first version stores records in the browser's local storage on the device/browser you use.
-It does not sync records through GitHub. Use Backup & help > Download backup regularly.
-To move records to another device/browser, export the JSON backup there and import it.
+FIXED: The possible-mother dropdown now correctly displays saved duck profiles. Add your female ducks in Duck profiles first; then they will appear in the egg form.
 
-The page is a single-file static website; no build tools are needed.
+NEW:
+- Duck profiles with breed, sex, color, hatch date, notes and parent links
+- Family tree view based on recorded parents
+- Breeding/pairing notes
+- Sales and placement records
+- Dashboard counts and estimated hatch dates
+- Backup export/import
+
+DATA NOTE: Records are stored locally in the browser/device, not synced to GitHub. Export backups regularly. Existing v1 egg and journal records are retained automatically when the new page opens in the same browser.
