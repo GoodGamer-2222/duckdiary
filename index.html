@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duck Diary — Egg & Flock Tracker</title>
+<style>
+:root{--ink:#24332d;--muted:#66766e;--paper:#f7f6ef;--card:#fffefa;--green:#315c49;--mint:#e4eee5;--line:#e3e5dc;--gold:#e6b85c;--red:#a64c42}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#254c3c,#527b5c);color:white;padding:28px 18px 24px}
+.wrap{max-width:1050px;margin:auto}header h1{font-size:clamp(2rem,5vw,3rem);margin:0;letter-spacing:-.04em}header p{margin:4px 0 0;color:#e0eadf}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tab{border:1px solid #ffffff55;background:#ffffff12;color:white;padding:9px 14px;border-radius:999px;cursor:pointer;font:inherit}.tab.active{background:white;color:var(--green);font-weight:700}
+main{padding:22px 16px 50px}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 2px 8px #24332d08}.card h2,.card h3{margin:0 0 10px}.muted{color:var(--muted);font-size:.92rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{background:var(--mint);border-radius:14px;padding:13px}.stat b{display:block;font-size:1.7rem}.stat span{font-size:.83rem;color:var(--muted)}
+label{display:block;font-weight:650;font-size:.9rem;margin:10px 0 4px}input,select,textarea{width:100%;border:1px solid #cfd7ce;border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit}textarea{min-height:75px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;background:var(--green);color:white;padding:10px 15px;border-radius:10px;font:inherit;font-weight:650;cursor:pointer;margin-top:12px}.btn.secondary{background:var(--mint);color:var(--green)}.btn.danger{background:#f5e5e2;color:var(--red)}.actions{display:flex;gap:7px;flex-wrap:wrap}.item{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px;background:white}.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.pill{font-size:.78rem;border-radius:99px;padding:3px 9px;background:var(--mint);color:var(--green);white-space:nowrap}.pill.warn{background:#fff1d8;color:#805813}.pill.done{background:#e6eaf5;color:#465a83}.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed #cbd4c9;border-radius:12px}
+footer{max-width:1050px;margin:auto;padding:0 16px 28px;color:var(--muted);font-size:.85rem}
+small.note{display:block;margin-top:8px;color:var(--muted)}button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #a9c9ad;outline-offset:1px}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>🦆 Duck Diary</h1><p>Eggs, hatches, ducklings, and flock notes — all in one place.</p>
+<nav><button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="eggs">Eggs</button><button class="tab" data-tab="notes">Flock notes</button><button class="tab" data-tab="backup">Backup & help</button></nav>
+</div></header>
+<main class="wrap">
+<section id="dashboard" class="panel active">
+<div class="stats"><div class="stat"><b id="totalEggs">0</b><span>Eggs recorded</span></div><div class="stat"><b id="incubating">0</b><span>Incubating</span></div><div class="stat"><b id="hatched">0</b><span>Hatched</span></div></div>
+<div class="grid"><div class="card"><h2>Coming up</h2><div id="upcoming" class="muted">No incubation dates yet.</div></div><div class="card"><h2>Quick add</h2><p class="muted">Record a newly found egg.</p><button class="btn" onclick="showTab('eggs');document.getElementById('laid').focus()">＋ Add an egg</button></div></div>
+<div class="card" style="margin-top:14px"><h2>Recent eggs</h2><div id="recent"></div></div>
+</section>
+<section id="eggs" class="panel">
+<div class="grid">
+<div class="card"><h2>Add an egg</h2>
+<form id="eggForm">
+<label for="laid">Date found / laid</label><input id="laid" type="date" required>
+<div class="row"><div><label for="eggName">Egg label</label><input id="eggName" placeholder="e.g. Egg 1"></div><div><label for="parent">Possible mother</label><select id="parent"><option>Unknown</option><option>Goose</option><option>Nibbles</option><option>Other / unsure</option></select></div></div>
+<label for="status">Status</label><select id="status"><option>Collected — not incubating</option><option>Incubating</option><option>Hatched</option><option>Did not develop</option><option>Not hatched</option><option>Eating / not for hatching</option></select>
+<div class="row"><div><label for="days">Expected incubation (days)</label><input id="days" type="number" min="1" max="60" value="28"></div><div><label for="started">Incubation start date</label><input id="started" type="date"></div></div>
+<label for="eggNotes">Notes (markings, size, candling, etc.)</label><textarea id="eggNotes" placeholder="White, similar size to the others..."></textarea>
+<button class="btn" type="submit">Save egg</button>
+<small class="note">For Rouen / Swedish-type domestic ducks, about 28 days is a common estimate. Actual hatch timing can vary.</small>
+</form></div>
+<div class="card"><h2>Your egg records</h2><div id="eggList"></div></div>
+</div></section>
+<section id="notes" class="panel">
+<div class="grid"><div class="card"><h2>Add a flock note</h2><form id="noteForm"><label for="noteDate">Date</label><input id="noteDate" type="date" required><label for="noteTitle">Title</label><input id="noteTitle" placeholder="e.g. First eggs!" required><label for="noteBody">Note</label><textarea id="noteBody" placeholder="What happened?"></textarea><button class="btn">Save note</button></form></div><div class="card"><h2>Flock journal</h2><div id="noteList"></div></div></div>
+</section>
+<section id="backup" class="panel">
+<div class="grid"><div class="card"><h2>Keep your records safe</h2><p>Your entries are saved in this browser on this device. They are <b>not automatically synced</b> to GitHub or other devices.</p><button class="btn" id="exportBtn">Download backup (.json)</button><label for="importFile">Restore a backup</label><input type="file" id="importFile" accept=".json,application/json"><small class="note">Export a backup regularly, especially before clearing browser data.</small></div>
+<div class="card"><h2>Put it on GitHub Pages</h2><ol><li>Download and unzip the website folder.</li><li>Open your GitHub repository.</li><li>Upload <b>index.html</b> to the repository (or a new folder).</li><li>Commit the change and enable GitHub Pages in Settings → Pages if it isn't already enabled.</li><li>Open the published site. Bookmark it!</li></ol><p class="muted">The website itself can be public, but your egg records stay in each browser unless you export/import a backup.</p></div></div>
+<div class="card" style="margin-top:14px"><h2>Helpful reminders</h2><ul><li>Record the date an egg was found and when incubation actually starts.</li><li>Use notes to record candling checks and what you see.</li><li>Don't assume an egg is fertile just because a drake is present.</li><li>Plan housing and homes for possible extra drakes before hatching.</li></ul></div>
+</section>
+</main><footer>Made for your flock • Duck Diary saves locally in this browser.</footer>
+<script>
+const KEY='duckDiary_v1'; let data={eggs:[],notes:[]};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.eggs)&&Array.isArray(x.notes))data=x}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateVal(v){return v?new Date(v+'T12:00:00'):null}
+function plusDays(v,n){let d=dateVal(v);if(!d)return null;d.setDate(d.getDate()+Number(n||28));return d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.getElementById('eggForm').onsubmit=e=>{e.preventDefault();let started=document.getElementById('started').value;data.eggs.unshift({id:Date.now(),laid:laid.value,label:eggName.value.trim()||'Egg',parent:parent.value,status:status.value,days:days.value||28,started,notes:eggNotes.value.trim()});e.target.reset();days.value=28;save()};
+document.getElementById('noteForm').onsubmit=e=>{e.preventDefault();data.notes.unshift({id:Date.now(),date:noteDate.value,title:noteTitle.value.trim(),body:noteBody.value.trim()});e.target.reset();save()};
+function removeEgg(id){if(confirm('Delete this egg record?')){data.eggs=data.eggs.filter(x=>x.id!==id);save()}}
+function editStatus(id){let x=data.eggs.find(x=>x.id===id);let s=prompt('Enter a new status:',x.status);if(s!==null){x.status=s;save()}}
+function renderEgg(x){return `<div class="item"><div class="itemtop"><b>${esc(x.label)}</b><span class="pill ${x.status==='Hatched'?'done':x.status==='Incubating'?'warn':''}">${esc(x.status)}</span></div><div class="muted">Found: ${esc(x.laid)} · Possible mother: ${esc(x.parent)}</div>${x.started?`<div class="muted">Incubation started: ${esc(x.started)} · Estimated hatch: <b>${esc(plusDays(x.started,x.days))}</b></div>`:''}${x.notes?`<p>${esc(x.notes)}</p>`:''}<div class="actions"><button class="btn secondary" onclick="editStatus(${x.id})">Change status</button><button class="btn danger" onclick="removeEgg(${x.id})">Delete</button></div></div>`}
+function render(){document.getElementById('totalEggs').textContent=data.eggs.length;document.getElementById('incubating').textContent=data.eggs.filter(x=>x.status==='Incubating').length;document.getElementById('hatched').textContent=data.eggs.filter(x=>x.status==='Hatched').length;document.getElementById('eggList').innerHTML=data.eggs.length?data.eggs.map(renderEgg).join(''):'<div class="empty">No eggs recorded yet. Add your first one!</div>';document.getElementById('recent').innerHTML=data.eggs.length?data.eggs.slice(0,4).map(renderEgg).join(''):'<div class="empty">Your egg records will show up here.</div>';let inc=data.eggs.filter(x=>x.status==='Incubating'&&x.started);document.getElementById('upcoming').innerHTML=inc.length?inc.map(x=>`<p><b>${esc(x.label)}</b><br>Estimated hatch: ${esc(plusDays(x.started,x.days))}</p>`).join(''):'No incubation dates yet.';document.getElementById('noteList').innerHTML=data.notes.length?data.notes.map(n=>`<div class="item"><b>${esc(n.title)}</b><div class="muted">${esc(n.date)}</div><p>${esc(n.body)}</p><button class="btn danger" onclick="removeNote(${n.id})">Delete</button></div>`).join(''):'<div class="empty">No flock notes yet.</div>'}
+function removeNote(id){if(confirm('Delete this note?')){data.notes=data.notes.filter(n=>n.id!==id);save()}}
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='duck-diary-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.eggs)||!Array.isArray(x.notes))throw Error();if(confirm('Replace the current records with this backup?')){data=x;save();alert('Backup restored.')}}catch(err){alert('That file does not look like a Duck Diary backup.')}e.target.value=''};
+load();document.getElementById('laid').value=new Date().toISOString().slice(0,10);document.getElementById('noteDate').value=new Date().toISOString().slice(0,10);render();
+</script></body></html>
